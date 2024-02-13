@@ -74,6 +74,7 @@ class ImageRatioMapper {
 }
 ```
 **NOTE**: Currently, this class only works when we use it with the 8th floor map, which has the dimension of 2760 x 5228 px.
+- The reason hard-coded value is used is because it is quite difficult to retrieve the true image size in Flutter.
 
 # TODO: Geo Coordinates, because life ain't easy
 - However, due to a tiny little reason called the *real world*, we also need to factor in the *Geographical Coordinates*.
