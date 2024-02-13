@@ -80,8 +80,27 @@ class ImageRatioMapper {
 - However, due to a tiny little reason called the *real world*, we also need to factor in the *Geographical Coordinates*.
 - This is how I plan to do it:
 ## Config Page
-```
-Canvas Coords -> Unified Coords -> Scaled Unified Coords -> Geo Coords
+- **Canvas Coords** -> **Geo Coords**
+- Origin at Top Left
+```javascript
+function scaleCanvasCoordsToGeoCoords(x, y) {
+  // ASSUMTION: FLOOR = 8
+  const floor = floors[1];
+  const geoWidth  = floor.geoLength;
+  const geoHeight = floor.geoWidth;
+
+  const canvas = fgCanvasRef.current;
+  const canvasWidth  = canvas.width;
+  const canvasHeight = canvas.height;
+
+  const widthScale  = canvasWidth / geoWidth;
+  const heightScale = canvasHeight / geoHeight;
+
+  return {
+    x: x / widthScale,
+    y: y / heightScale
+  }
+}
 ```
 
 ## App
